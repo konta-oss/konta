@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a bug to help us improve Konta
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail to reproduce.
+  - type: input
+    id: version
+    attributes:
+      label: Konta version
+      description: Commit SHA or release tag (if known)
+      placeholder: "e.g., v0.1.0 or 1a2b3c4"
+    validations:
+      required: false
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Build channel
+      options:
+        - dev (pnpm dev)
+        - prod (pnpm build)
+    validations:
+      required: true
+  - type: input
+    id: chrome
+    attributes:
+      label: Browser version
+      placeholder: "e.g., Chrome 122"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do?
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Service worker logs can be found in chrome://extensions → Inspect views (service worker)
+    validations:
+      required: false

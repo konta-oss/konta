@@ -4,6 +4,8 @@ A Chrome extension that automatically captures and organizes your browsing
 sessions into a personal knowledge management system with ML-powered
 semantic search and knowledge graph visualization.
 
+Konta is **local-first** by design: it stores browsing context on-device and does not require accounts or cloud sync.
+
 ---
 
 ## Table of Contents
@@ -17,6 +19,11 @@ semantic search and knowledge graph visualization.
 * [Project Structure](#project-structure)
 * [Documentation](#documentation)
 * [Technology Stack](#technology-stack)
+* [Privacy & Data](#privacy--data)
+* [MV3 Notes](#mv3-notes)
+* [Contributing](#contributing)
+* [Security](#security)
+* [License](#license)
 
 ---
 
@@ -36,8 +43,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.ecodesamsung.com/SRIB-PRISM/WAH_Aegis
-cd WAH_Aegis
+git clone https://github.com/konta-oss/konta.git
+cd konta
 ```
 
 ### 2. Install Dependencies
@@ -98,6 +105,8 @@ After running `pnpm build`:
 ```
 path/to/WAH_Aegis/build/chrome-mv3-prod/
 ```
+
+Tip: when cloned as `konta`, the default path is `konta/build/chrome-mv3-prod/`.
 
 4. Extension loaded! The Konta icon will appear in your toolbar
 
@@ -323,5 +332,58 @@ Root Configuration Files:
 | Icons     | Lucide React            | 0.562.0 |
 
 ---
+
+## Privacy & Data
+
+Konta is designed to store **browsing context**, not page content.
+
+What’s stored (high-level):
+- Page metadata (URL, title, domain) and timestamps/session structure
+- Derived signals (e.g., embeddings for titles/search queries)
+- User settings and feature state (focus mode, candidates/projects)
+
+What’s not intended to be stored:
+- Form inputs
+- Full page contents
+
+Controls:
+- You can exclude domains from processing via settings (`aegis-settings` → privacy exclusions).
+
+---
+
+## MV3 Notes
+
+Konta runs as a Manifest V3 extension, which has important constraints:
+- The background runs as a **service worker** and may be suspended/restarted.
+- Background has **no DOM access**.
+- Content scripts do not run on restricted pages (`chrome://`, `edge://`, extension pages).
+
+How this repo works with MV3:
+- Persists sessions to IndexedDB so state survives service-worker restarts.
+- Uses content scripts for in-page UI (indicator hub, consent overlay) and messaging to background.
+- Uses MV3-safe on-device embedding configuration (WASM-only ONNX execution and extension-hosted WASM assets).
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup, coding guidelines, and PR workflow.
+- If you’re new, check Issues labeled **good first issue**.
+
+---
+
+## Security
+
+Please do not open public issues for security vulnerabilities.
+
+- See [SECURITY.md](SECURITY.md) for reporting.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 Built with ❤️ by **Team Aegis**, Thapar University

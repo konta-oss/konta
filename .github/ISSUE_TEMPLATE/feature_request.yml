@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an idea for Konta
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature. Please be specific about the user problem.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      placeholder: "What problem are you trying to solve?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: "What should Konta do?"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - small (1-2 files)
+        - medium (new module / UI changes)
+        - large (multi-module / architecture)
+    validations:
+      required: true
+  - type: checkboxes
+    id: mv3
+    attributes:
+      label: MV3 constraints
+      options:
+        - label: This feature can work within Chrome MV3 constraints
+          required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions / ideas (Discussions)
+    url: https://github.com/konta-oss/konta/discussions
+    about: Please use Discussions for questions and design conversations.
+  - name: Security reports
+    url: https://github.com/konta-oss/konta/security/policy
+    about: Please follow the security policy for vulnerabilities.

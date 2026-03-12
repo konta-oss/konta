@@ -4,6 +4,15 @@
   "version": "0.1.0",
   "description": "Understands what you’re doing. Helps when it matters.",
   "author": "Team Aegis Thapar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/konta-oss/konta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/konta-oss/konta/issues"
+  },
+  "homepage": "https://github.com/konta-oss/konta#readme",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
